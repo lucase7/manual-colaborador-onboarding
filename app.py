@@ -58,16 +58,6 @@ st.markdown("""
         font-weight: 800;
     }
 
-    /* Cards Personalizados */
-    .custom-card {
-        background-color: #ffffff;
-        padding: 22px;
-        border-radius: 10px;
-        border: 1px solid #e1e4e8;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
-        margin-bottom: 20px;
-    }
-
     /* Destaque das Etapas */
     .step-header {
         color: #111111;
@@ -103,9 +93,13 @@ st.markdown("""
 # ==========================================
 def enviar_email_notificacao(nome, email_funcionario, setor):
     """Envia um e-mail de notificação para o ponto focal informando que o onboarding foi concluído."""
-    EMAIL_REMETENTE = os.environ.get("EMAIL_REMETENTE", "seu_email_empresa@gmail.com")
-    SENHA_REMETENTE = os.environ.get("SENHA_REMETENTE", "sua_senha_de_app_aqui")
-    EMAIL_PONTO_FOCAL = "pontofocal@grupoprojeta.com.br"
+    
+    # E-mail de disparo (Busca dos Secrets do Streamlit ou usa a credencial padrão)
+    EMAIL_REMETENTE = os.environ.get("EMAIL_REMETENTE", "restaurantecheirodoboi@gmail.com")
+    SENHA_REMETENTE = os.environ.get("SENHA_REMETENTE", "SUA_SENHA_DE_APP_AQUI")
+    
+    # E-mail do Ponto Focal que RECEBERÁ as confirmações
+    EMAIL_PONTO_FOCAL = "lucaseduardodias199@gmail.com"
 
     msg = MIMEMultipart()
     msg["From"] = EMAIL_REMETENTE
@@ -119,7 +113,7 @@ def enviar_email_notificacao(nome, email_funcionario, setor):
 
     📌 Detalhes do Colaborador:
     - Nome: {nome}
-    - E-mail: {email_funcionario}
+    - E-mail informado: {email_funcionario}
     - Setor/Área: {setor}
     - Status: Apto para iniciar as atividades!
 
@@ -137,7 +131,7 @@ def enviar_email_notificacao(nome, email_funcionario, setor):
         server.quit()
         return True
     except Exception as e:
-        print(f"Erro ao enviar e-mail: {e}")
+        print(f"Erro ao enviar e-mail via SMTP: {e}")
         return False
 
 
@@ -158,16 +152,15 @@ st.markdown("""
 
 
 # ==========================================
-# LAYOUT EM COLUNAS (PAINEL PRINCIPAL & SIDEBAR)
+# LAYOUT EM COLUNAS
 # ==========================================
-
 col_main, col_side = st.columns([2.2, 1])
 
 with col_side:
     st.markdown('<div class="step-header">👤 Seu Perfil</div>', unsafe_allow_html=True)
     with st.container():
         nome = st.text_input("Nome Completo:")
-        email = st.text_input("E-mail Corporativo:")
+        email = st.text_input("Seu E-mail (Colaborador):")
         setor = st.selectbox(
             "Área / Setor:",
             ["Engenharia & Projetos", "BIM & Tecnologia", "Recursos Humanos", "Comercial / Vendas", "Financeiro & Operações"]
@@ -177,9 +170,8 @@ with col_side:
     st.markdown('<div class="step-header">📌 Ponto Focal Responsável</div>', unsafe_allow_html=True)
     st.info("""
     **Suporte ao Onboarding:**
-    * **Ponto Focal:** Gestão de Pessoas / RH
-    * **E-mail:** pontofocal@grupoprojeta.com.br
-    * **Dúvidas técnicas:** Contate seu lider direto.
+    * **Notificações:** lucaseduardodias199@gmail.com
+    * **Dúvidas técnicas:** Contate a Gestão de Pessoas.
     """)
 
 with col_main:
@@ -230,6 +222,6 @@ with col_main:
                 with st.spinner("Enviando notificação para o Ponto Focal..."):
                     sucesso = enviar_email_notificacao(nome, email, setor)
                     if sucesso:
-                        st.success("📩 E-mail enviado com sucesso! O ponto focal já foi notificado e você está apto para atuar.")
+                        st.success("📩 E-mail enviado com sucesso! A notificação foi enviada para o ponto focal (lucaseduardodias199@gmail.com).")
                     else:
-                        st.info("✅ Sua conclusão foi registrada com sucesso! (Aviso: configure as credenciais de SMTP para envio de e-mails em produção).")
+                        st.warning("⚠️ Trilha concluída com sucesso! (Aviso: para enviar o e-mail real via Gmail, insira uma **Senha de App** do Google na variável `SENHA_REMETENTE` no código ou nas configurações de Secrets do Streamlit).")
