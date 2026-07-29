@@ -8,14 +8,14 @@ import streamlit as st
 # CONFIGURAÇÃO DA PÁGINA
 # ==========================================
 st.set_page_config(
-    page_title="Manual do Colaborador | Grupo Projeta",
+    page_title="Manual do Colaborador | Grupo Vida",
     page_icon="🏗️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 # ==========================================
-# ESTILIZAÇÃO CUSTOMIZADA (CSS) - GRUPO PROJETA
+# ESTILIZAÇÃO CUSTOMIZADA (CSS) - GRUPO VIDA
 # ==========================================
 st.markdown("""
 <style>
@@ -25,7 +25,7 @@ st.markdown("""
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
     
-    /* Header Superior Estilo Grupo Projeta */
+    /* Header Superior Estilo Grupo Vida */
     .header-bar {
         background-color: #0d0d0d;
         color: white;
@@ -94,22 +94,19 @@ st.markdown("""
 def enviar_email_notificacao(nome, email_funcionario, setor):
     """Envia um e-mail de notificação para o ponto focal informando que o onboarding foi concluído."""
     
-    # E-mail de disparo (Busca dos Secrets do Streamlit ou usa a credencial padrão)
     EMAIL_REMETENTE = os.environ.get("EMAIL_REMETENTE", "restaurantecheirodoboi@gmail.com")
     SENHA_REMETENTE = os.environ.get("SENHA_REMETENTE", "SUA_SENHA_DE_APP_AQUI")
-    
-    # E-mail do Ponto Focal que RECEBERÁ as confirmações
     EMAIL_PONTO_FOCAL = "lucaseduardodias199@gmail.com"
 
     msg = MIMEMultipart()
     msg["From"] = EMAIL_REMETENTE
     msg["To"] = EMAIL_PONTO_FOCAL
-    msg["Subject"] = f"🚀 Onboarding Concluído: {nome} ({setor}) - Grupo Projeta"
+    msg["Subject"] = f"🚀 Onboarding Concluído: {nome} ({setor}) - Grupo Vida"
 
     corpo = f"""
     Olá, Ponto Focal!
 
-    O novo colaborador concluiu com sucesso todas as etapas da trilha de ambientação do Grupo Projeta.
+    O novo colaborador concluiu com sucesso todas as etapas da trilha de ambientação do Grupo Vida.
 
     📌 Detalhes do Colaborador:
     - Nome: {nome}
@@ -118,7 +115,7 @@ def enviar_email_notificacao(nome, email_funcionario, setor):
     - Status: Apto para iniciar as atividades!
 
     ---
-    Mensagem enviada automaticamente pelo Sistema de Ambientação do Grupo Projeta.
+    Mensagem enviada automaticamente pelo Sistema de Ambientação do Grupo Vida.
     """
 
     msg.attach(MIMEText(corpo, "plain"))
@@ -141,11 +138,11 @@ def enviar_email_notificacao(nome, email_funcionario, setor):
 st.markdown("""
 <div class="header-bar">
     <div>
-        <div class="header-title">GRUPO <span class="brand-accent">PROJETA</span></div>
+        <div class="header-title">GRUPO <span class="brand-accent">VIDA</span></div>
         <div class="header-subtitle">Portal de Ambientação e Onboarding do Colaborador</div>
     </div>
     <div style="text-align: right;">
-        <span style="background-color: #222; padding: 6px 12px; border-radius: 20px; font-size: 12px; border: 1px solid #444;">Há mais de 15 anos oferecendo as melhores soluções</span>
+        <span style="background-color: #222; padding: 6px 12px; border-radius: 20px; font-size: 12px; border: 1px solid #444;">Bem-vindo à nossa equipe</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -181,8 +178,8 @@ with col_main:
         st.warning("👈 Preencha seu **Nome** e **E-mail** no painel ao lado para liberar os conteúdos e registrar o seu progresso.")
     else:
         # --- MÓDULO 1 ---
-        with st.expander("🎥 Módulo 1: Conhecendo o Grupo Projeta e Nossos Valores", expanded=True):
-            st.write("Assista ao vídeo institucional para entender nossa história de excelência em Engenharia e Soluções BIM.")
+        with st.expander("🎥 Módulo 1: Conhecendo o Grupo Vida e Nossos Valores", expanded=True):
+            st.write("Assista ao vídeo institucional para entender nossa história e valores.")
             m1 = st.checkbox("Marcar Módulo 1 como concluído")
             if m1:
                 st.video("https://www.youtube.com/watch?v=dQw4w9WgXcQ")
@@ -195,7 +192,7 @@ with col_main:
 
         # --- MÓDULO 3 ---
         with st.expander("💻 Módulo 3: Ferramentas, Metodologias e Sistemas", expanded=False):
-            st.write("Apresentação das plataformas de gestão de projetos, engenharia e comunicação interna.")
+            st.write("Apresentação das plataformas de gestão, engenharia e comunicação interna.")
             m3 = st.checkbox("Entendi a rotina de trabalho e os softwares utilizados")
 
         # --- MÓDULO 4 ---
@@ -216,7 +213,7 @@ with col_main:
         # --- FINALIZAÇÃO ---
         if concluidos == total:
             st.balloons()
-            st.success("🎉 **Parabéns! Você concluiu 100% da trilha de ambientação do Grupo Projeta!**")
+            st.success("🎉 **Parabéns! Você concluiu 100% da trilha de ambientação do Grupo Vida!**")
             
             if st.button("✅ Confirmar Conclusão e Notificar Ponto Focal"):
                 with st.spinner("Enviando notificação para o Ponto Focal..."):
